@@ -1,17 +1,17 @@
-# Promoter
+# 🤖 Promoter
 
 A [Probot](https://probot.github.io/) GitHub App that automates continuous delivery promotion. When code is merged or released, Promoter opens PRs in your deployment repo to update image tags, Helm chart versions, and ArgoCD manifests.
 
-## How It Works
+## ⚙️ How It Works
 
 Promoter listens to two GitHub events:
 
-**PR merged to main/master (`pull_request.closed`)**
+**🔀 PR merged to main/master (`pull_request.closed`)**
 
 1. If a `VERSION` file exists in the repo, creates a GitHub Release with auto-generated release notes.
 2. If `.github/promoter.yaml` has `onMerge: true` value files, extracts the image tag from CI comments on the PR and opens a promotion PR in the target repo.
 
-**Release created (`release.created`)**
+**🏷️ Release created (`release.created`)**
 
 1. Updates Helm value files marked `onRelease: true` with the release version.
 2. Patch-bumps `Chart.yaml` version and sets `appVersion` to the release tag.
@@ -20,7 +20,7 @@ Promoter listens to two GitHub events:
 
 See [docs/flow.md](docs/flow.md) for a detailed flowchart.
 
-## Configuration
+## 📝 Configuration
 
 Place a `.github/promoter.yaml` in your source repository:
 
@@ -57,7 +57,7 @@ argo:
 | `argo.manifests[].path`       | Path to an ArgoCD Application manifest in the target repo         |
 | `argo.manifests[].field`      | Key to update with the new version (e.g. `targetRevision`)        |
 
-## Image Tag Detection (onMerge)
+## 🐳 Image Tag Detection (onMerge)
 
 For the `onMerge` flow, Promoter scans PR comments for a line matching:
 
@@ -67,7 +67,7 @@ Image (PR): ghcr.io/myorg/myapp:sha-abc1234
 
 It extracts the tag portion (e.g. `sha-abc1234`) and uses it to update the configured value files. This is typically posted by a CI workflow after building and pushing the container image.
 
-## Setup
+## 🚀 Setup
 
 ### 1. Create a GitHub App
 
@@ -115,7 +115,7 @@ npm run lint
 
 Use [smee.io](https://smee.io/) to forward webhooks to your local machine during development.
 
-## Deployment
+## 🐋 Deployment
 
 ### Docker
 
@@ -128,7 +128,7 @@ docker run -p 3000:3000 \
   promoter
 ```
 
-### Kubernetes / OpenShift (Helm)
+### ☸️ Kubernetes / OpenShift (Helm)
 
 A Helm chart is included in `chart/`:
 
@@ -141,7 +141,7 @@ helm install promoter ./chart \
 
 The chart creates a Deployment, Service, Secret, and (on OpenShift) a Route with TLS edge termination.
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 src/
@@ -154,6 +154,6 @@ src/
     └── types.d.ts                  # TypeScript interfaces for PromoterConfig
 ```
 
-## License
+## 📄 License
 
 MIT
