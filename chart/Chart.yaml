@@ -1,0 +1,6 @@
+apiVersion: v2
+name: release-drafter
+description: A Probot GitHub App that drafts releases on PR merge
+version: 1.0.0
+appVersion: "1.0.0"
+type: application

@@ -1,0 +1,44 @@
+{
+  "name": "promoter",
+  "version": "1.0.0",
+  "description": "Probot app that creates PRs for CD after versions have changes",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "probot run ./dist/index.js",
+    "dev": "nodemon --watch src --exec 'npm run build && probot run ./dist/index.js' --ext ts --ignore dist/",
+    "lint": "eslint src/**/*.ts",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "probot",
+    "github",
+    "cd",
+    "ci"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "probot": "^14.3.2",
+    "semver": "^7.8.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/nock": "^10.0.3",
+    "@types/node": "^25.8.0",
+    "@types/semver": "^7.7.1",
+    "@typescript-eslint/eslint-plugin": "^8.59.3",
+    "@typescript-eslint/parser": "^8.59.3",
+    "eslint": "^10.4.0",
+    "nock": "^14.0.15",
+    "nodemon": "^3.1.14",
+    "smee-client": "^5.0.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.22.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.59.4",
+    "vitest": "^4.1.6"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

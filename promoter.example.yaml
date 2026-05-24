@@ -1,0 +1,21 @@
+# .github/promoter.yaml — place this in your source repo
+owner: "myorg"
+repo: "deployment-config"
+helm:
+  chartPath: "./Chart.yaml"
+  valueFiles:
+    - path: "./values-nonprod.yaml"
+      field: "image.tag"
+      onMerge: true
+      onRelease: true
+    - path: "./values-prod.yaml"
+      field: "image.tag"
+      onMerge: false
+      onRelease: true
+
+# or
+
+argo:
+  manifests:
+    - path: "./envs/prod/apps/myproject/myapp.yaml"
+      field: "targetRevision"

@@ -1,0 +1,42 @@
+{
+  "action": "closed",
+  "pull_request": {
+    "number": 42,
+    "merged": true,
+    "merge_commit_sha": "abc123def456",
+    "head": {
+      "ref": "feature/bump-version",
+      "sha": "deadbeef1234567890abcdef1234567890abcdef"
+    },
+    "base": {
+      "ref": "main",
+      "sha": "1234567890abcdef1234567890abcdef12345678"
+    },
+    "user": {
+      "login": "olivergoetz"
+    },
+    "title": "Bump version to 1.2.0",
+    "labels": [
+      {
+        "id": 1,
+        "name": "release",
+        "color": "0e8a16"
+      }
+    ],
+    "body": "Bumps the VERSION file to 1.2.0 for the next release."
+  },
+  "repository": {
+    "id": 123456,
+    "name": "release-drafter",
+    "full_name": "olivergoetz/release-drafter",
+    "owner": {
+      "login": "olivergoetz"
+    }
+  },
+  "sender": {
+    "login": "olivergoetz"
+  },
+  "installation": {
+    "id": 12345678
+  }
+}

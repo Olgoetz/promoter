@@ -1,0 +1,31 @@
+replicaCount: 1
+
+image:
+  repository: image-registry.openshift-image-registry.svc:5000/release-drafter/release-drafter
+  tag: latest
+  pullPolicy: Always
+
+service:
+  port: 3000
+
+route:
+  enabled: true
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
+
+secret:
+  create: true
+  appId: ""
+  webhookSecret: ""
+  privateKey: ""
+
+logLevel: info

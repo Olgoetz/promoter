@@ -1,0 +1,27 @@
+{
+  "action": "created",
+  "release": {
+    "id": 99999,
+    "tag_name": "1.2.0",
+    "name": "v1.2.0",
+    "draft": false,
+    "prerelease": false,
+    "target_commitish": "main",
+    "body": "Release notes here"
+  },
+  "repository": {
+    "id": 123456,
+    "name": "release-drafter",
+    "full_name": "olivergoetz/release-drafter",
+    "owner": {
+      "login": "olivergoetz"
+    },
+    "default_branch": "main"
+  },
+  "sender": {
+    "login": "olivergoetz"
+  },
+  "installation": {
+    "id": 12345678
+  }
+}
